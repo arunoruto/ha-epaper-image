@@ -1,0 +1,12 @@
+{
+  "domain": "epaper_image",
+  "name": "E-paper Image",
+  "codeowners": ["@arunoruto"],
+  "config_flow": true,
+  "dependencies": ["camera", "image"],
+  "documentation": "https://github.com/arunoruto/ha-epaper-image",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/arunoruto/ha-epaper-image/issues",
+  "version": "0.1.0"
+}

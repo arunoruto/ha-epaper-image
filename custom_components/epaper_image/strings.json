@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "E-paper image",
+        "description": "Pick the picture to show on an e-paper panel. Set the panel's size and colours afterwards with the image's settings.",
+        "data": {
+          "entity_id": "Picture"
+        },
+        "data_description": {
+          "entity_id": "A camera or image entity, for example a photo slideshow."
+        }
+      }
+    }
+  },
+  "entity": {
+    "image": {
+      "e_paper": {
+        "name": "E-paper"
+      }
+    },
+    "number": {
+      "width": {
+        "name": "E-paper width"
+      },
+      "height": {
+        "name": "E-paper height"
+      }
+    },
+    "select": {
+      "colors": {
+        "name": "E-paper colors",
+        "state": {
+          "black_white": "Black and white",
+          "4_greys": "4 greys",
+          "black_white_red": "Black, white and red",
+          "black_white_yellow": "Black, white and yellow",
+          "black_white_red_yellow": "Black, white, red and yellow",
+          "6_colors": "6 colours (Spectra 6)",
+          "7_colors": "7 colours (ACeP)"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_entity": {
+      "message": "The picture {entity_id} no longer exists."
+    }
+  }
+}

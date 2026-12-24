@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "image": {
+      "e_paper": {
+        "default": "mdi:image-filter-black-white"
+      }
+    },
+    "number": {
+      "width": {
+        "default": "mdi:arrow-expand-horizontal"
+      },
+      "height": {
+        "default": "mdi:arrow-expand-vertical"
+      }
+    },
+    "select": {
+      "colors": {
+        "default": "mdi:palette"
+      }
+    }
+  }
+}

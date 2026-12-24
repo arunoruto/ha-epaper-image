@@ -56,3 +56,33 @@ def test_transparent_becomes_paper_white() -> None:
     png = render(picture(size=(800, 480), mode="RGBA", color=(0, 0, 0, 0)), 800, 480,
                  PALETTES["black_white"])
     assert _open(png).convert("L").getextrema() == (255, 255)
+
+
+def _black_share(png: bytes, box: tuple[int, int, int, int] | None = None) -> float:
+    img = _open(png).convert("L").crop(box) if box else _open(png).convert("L")
+    return img.histogram()[0] / (img.width * img.height)
+
+
+def test_brightness() -> None:
+    # A mid grey dithers to about half black; brighter means fewer black dots.
+    grey = picture(size=(200, 200), color=(128, 128, 128))
+    colors = PALETTES["black_white"]
+    plain = _black_share(render(grey, 200, 200, colors))
+    assert 0.4 < plain < 0.6
+    assert _black_share(render(grey, 200, 200, colors, brightness=1.3)) < plain - 0.15
+    assert _black_share(render(grey, 200, 200, colors, brightness=0.7)) > plain + 0.15
+
+
+def test_contrast() -> None:
+    # Dark grey left, light grey right: more contrast makes the left side black.
+    src = Image.new("RGB", (200, 200), (192, 192, 192))
+    src.paste((64, 64, 64), (0, 0, 100, 200))
+    out = io.BytesIO()
+    src.save(out, format="PNG")
+    colors = PALETTES["black_white"]
+    left = (0, 0, 100, 200)
+
+    plain = _black_share(render(out.getvalue(), 200, 200, colors), left)
+    assert 0.65 < plain < 0.85
+    assert _black_share(render(out.getvalue(), 200, 200, colors, contrast=2.0), left) > 0.98
+    assert _black_share(render(out.getvalue(), 200, 200, colors, contrast=0.5), left) < plain - 0.1

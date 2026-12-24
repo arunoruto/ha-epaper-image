@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "E-paper image",
-        "description": "Pick the picture to show on an e-paper panel. Set the panel's size and colours afterwards with the image's settings.",
+        "description": "Pick the picture to show on an e-paper panel. Set the panel's size, colours and the picture's brightness and contrast afterwards with the image's settings.",
         "data": {
           "entity_id": "Picture"
         },
@@ -25,6 +25,12 @@
       },
       "height": {
         "name": "E-paper height"
+      },
+      "brightness": {
+        "name": "E-paper brightness"
+      },
+      "contrast": {
+        "name": "E-paper contrast"
       }
     },
     "select": {

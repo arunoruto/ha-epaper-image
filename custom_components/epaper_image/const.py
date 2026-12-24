@@ -28,3 +28,6 @@ DEFAULT_WIDTH: Final = 800
 DEFAULT_HEIGHT: Final = 480
 MIN_SIZE: Final = 16
 MAX_SIZE: Final = 4096
+# Brightness and contrast in percent; 100 leaves the picture as it is.
+DEFAULT_TONE: Final = 100
+MAX_TONE: Final = 200

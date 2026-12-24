@@ -13,7 +13,14 @@ from homeassistant.exceptions import ConfigEntryError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.helper_integration import async_handle_source_entity_changes
 
-from .const import DEFAULT_HEIGHT, DEFAULT_PALETTE, DEFAULT_WIDTH, DOMAIN, PALETTES
+from .const import (
+    DEFAULT_HEIGHT,
+    DEFAULT_PALETTE,
+    DEFAULT_TONE,
+    DEFAULT_WIDTH,
+    DOMAIN,
+    PALETTES,
+)
 
 PLATFORMS = [Platform.IMAGE, Platform.NUMBER, Platform.SELECT]
 
@@ -25,12 +32,22 @@ class PanelSettings:
     width: int = DEFAULT_WIDTH
     height: int = DEFAULT_HEIGHT
     palette: str = DEFAULT_PALETTE
+    brightness: int = DEFAULT_TONE
+    contrast: int = DEFAULT_TONE
     _listeners: list[Callable[[], None]] = field(default_factory=list, repr=False)
 
     @property
-    def render_args(self) -> tuple[int, int, tuple[tuple[int, int, int], ...]]:
-        """Width, height and colours, as ``render`` takes them."""
-        return self.width, self.height, PALETTES.get(self.palette, PALETTES[DEFAULT_PALETTE])
+    def render_args(
+        self,
+    ) -> tuple[int, int, tuple[tuple[int, int, int], ...], float, float]:
+        """Width, height, colours, brightness and contrast, as ``render`` takes them."""
+        return (
+            self.width,
+            self.height,
+            PALETTES.get(self.palette, PALETTES[DEFAULT_PALETTE]),
+            self.brightness / 100,
+            self.contrast / 100,
+        )
 
     @callback
     def async_add_listener(self, listener: Callable[[], None]) -> Callable[[], None]:

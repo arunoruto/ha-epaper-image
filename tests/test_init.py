@@ -24,6 +24,8 @@ IMAGE = "image.slideshow_e_paper"
 WIDTH = "number.slideshow_e_paper_width"
 HEIGHT = "number.slideshow_e_paper_height"
 COLORS = "select.slideshow_e_paper_colors"
+BRIGHTNESS = "number.slideshow_e_paper_brightness"
+CONTRAST = "number.slideshow_e_paper_contrast"
 
 
 async def fetch(hass: HomeAssistant, hass_client_no_auth) -> Image.Image:
@@ -43,6 +45,8 @@ async def test_entities_and_defaults(hass: HomeAssistant, entry: MockConfigEntry
     assert hass.states.get(WIDTH).state == "800"
     assert hass.states.get(HEIGHT).state == "480"
     assert hass.states.get(COLORS).state == "black_white"
+    assert hass.states.get(BRIGHTNESS).state == "100"
+    assert hass.states.get(CONTRAST).state == "100"
 
 
 async def test_device_fetches_dithered_png(
@@ -85,6 +89,27 @@ async def test_settings_change_the_image(
     assert len(img.convert("RGB").getcolors(4)) == 4
 
 
+async def test_brightness_changes_the_image(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    hass_client_no_auth,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    def black(img: Image.Image) -> int:
+        return img.convert("L").histogram()[0]
+
+    before_state = hass.states.get(IMAGE).state
+    before = black(await fetch(hass, hass_client_no_auth))
+    freezer.tick(1)
+    await hass.services.async_call(
+        "number", SERVICE_SET_VALUE, {ATTR_ENTITY_ID: BRIGHTNESS, ATTR_VALUE: 150},
+        blocking=True,
+    )
+    assert hass.states.get(BRIGHTNESS).state == "150"
+    assert hass.states.get(IMAGE).state != before_state
+    assert black(await fetch(hass, hass_client_no_auth)) < before
+
+
 async def test_new_picture_updates_the_image(
     hass: HomeAssistant,
     entry: MockConfigEntry,
@@ -125,6 +150,9 @@ async def test_settings_are_restored(hass: HomeAssistant, camera: PictureCamera)
                                      "native_min_value": 16, "native_max_value": 4096,
                                      "native_step": 1}),
             (State(COLORS, "6_colors"), {}),
+            (State(BRIGHTNESS, "120"), {"native_value": 120, "native_unit_of_measurement": "%",
+                                         "native_min_value": 0, "native_max_value": 200,
+                                         "native_step": 5}),
         ],
     )
     entry = MockConfigEntry(domain="epaper_image", title="Slideshow", options={ATTR_ENTITY_ID: SOURCE})
@@ -133,6 +161,7 @@ async def test_settings_are_restored(hass: HomeAssistant, camera: PictureCamera)
     await hass.async_block_till_done()
 
     assert entry.runtime_data.render_args[:2] == (480, 800)
+    assert entry.runtime_data.render_args[3:] == (1.2, 1.0)
     assert entry.runtime_data.palette == "6_colors"
     assert hass.states.get(COLORS).state == "6_colors"
 

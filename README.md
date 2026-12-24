@@ -30,6 +30,8 @@ when the source has none.
 | Number **E-paper width** | 800 | The panel's width in its own pixels (16–4096) |
 | Number **E-paper height** | 480 | The panel's height in its own pixels (16–4096) |
 | Select **E-paper colors** | Black and white | The colours the panel can show |
+| Number **E-paper brightness** | 100 % | Brightness before dithering (0–200 %) |
+| Number **E-paper contrast** | 100 % | Contrast before dithering (0–200 %) |
 
 Colours: black and white, 4 greys, black/white/red, black/white/yellow,
 black/white/red/yellow, 6 colours (Spectra 6) and 7 colours (ACeP).
@@ -37,10 +39,15 @@ black/white/red/yellow, 6 colours (Spectra 6) and 7 colours (ACeP).
 For a portrait panel, set the size the way the picture should be shown, for
 example 480 × 800, and let the device rotate its display.
 
+Dithered photos often look darker on paper than on a screen. If they do, try a
+brightness of about 120 % and a contrast of about 110 %.
+
 ## How it works
 
 - The picture is scaled to fill the panel and cropped in the middle where the
   aspect ratios differ. Transparent parts become white.
+- Brightness and contrast are changed with Pillow's `ImageEnhance`, when they
+  are not 100 %.
 - It is dithered with Pillow's Floyd–Steinberg to exactly the panel's colours
   and saved as a palette PNG with the smallest bit depth: 1 bit for black and
   white, 2 bits for up to four colours, 4 bits for more.

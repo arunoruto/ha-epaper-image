@@ -11,6 +11,12 @@
       },
       "height": {
         "default": "mdi:arrow-expand-vertical"
+      },
+      "brightness": {
+        "default": "mdi:brightness-6"
+      },
+      "contrast": {
+        "default": "mdi:contrast-box"
       }
     },
     "select": {

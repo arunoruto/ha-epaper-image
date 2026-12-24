@@ -1,1 +1,3 @@
 pytest-homeassistant-custom-component
+# The camera component needs it, but the harness does not install it
+PyTurboJPEG

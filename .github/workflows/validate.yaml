@@ -27,4 +27,8 @@ jobs:
         with:
           python-version: "3.14"
       - run: pip install -r requirements_test.txt
+      # Keep the libraries at the versions this Home Assistant expects
+      - run: >-
+          pip install habluetooth -c "$(python -c 'import homeassistant, pathlib;
+          print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')"
       - run: pytest
